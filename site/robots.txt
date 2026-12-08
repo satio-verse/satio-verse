@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://satio-verse.gitgraduate.com/sitemap.xml
