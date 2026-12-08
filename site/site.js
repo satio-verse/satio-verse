@@ -149,4 +149,26 @@
       }
     });
   }
+
+  /* 6. 手机菜单：按钮开合；Esc 关闭并把焦点还给按钮；点菜单项、点页面别处、焦点离开、变回宽屏都收起 */
+  const bar = document.querySelector(".topbar");
+  const menuBtn = document.getElementById("menu-btn");
+  if (bar && menuBtn) {
+    const setMenu = (open, focusBtn) => {
+      bar.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+      if (!open && focusBtn) menuBtn.focus();
+    };
+    menuBtn.addEventListener("click", () => setMenu(!bar.classList.contains("open")));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bar.classList.contains("open")) setMenu(false, true);
+    });
+    bar.addEventListener("click", (e) => { if (e.target.closest(".nav a")) setMenu(false); });
+    document.addEventListener("click", (e) => { if (!bar.contains(e.target)) setMenu(false); });
+    bar.addEventListener("focusout", (e) => {
+      if (bar.classList.contains("open") && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false);
+    });
+    matchMedia("(min-width: 721px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+  }
 })();

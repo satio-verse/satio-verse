@@ -30,7 +30,9 @@
     <img src="/assets/icon-192.png" width="28" height="28" alt="" aria-hidden="true">
     <span class="brand-text">S.A.T.I.O<em>Verse</em></span>
   </a>
-  <nav class="nav" aria-label="主导航">
+  <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="打开菜单"><i aria-hidden="true"></i></button>
+  <nav class="nav" id="nav" aria-label="主导航">
+    <a href="#direction">去向</a>
     <a href="#world">世界</a>
     <a href="#ability">能力</a>
     <a href="#plugins">插件目录</a>
@@ -45,6 +47,7 @@
 
 <aside class="rail" aria-hidden="true">
   <ol>
+    <li data-for="direction"><span>··</span>去向</li>
     <li data-for="world"><span>01</span>世界</li>
     <li data-for="ability"><span>02</span>能力</li>
     <li data-for="plugins"><span>03</span>目录</li>
@@ -67,18 +70,61 @@
     </div>
     <ul class="facts reveal">
       <li><b>Python 3.10+</b><span>就能跑</span></li>
-      <li><b>Windows / Linux / macOS</b><span>都能装</span></li>
+      <li><b>Windows 有安装包</b><span>Linux / macOS 从源码运行</span></li>
       <li><b>Apache-2.0</b><span>可自托管</span></li>
     </ul>
     <dl class="hero-meta reveal" aria-label="版本与平台">
       <div><dt>版本</dt><dd>v0.3.1</dd></div>
-      <div><dt>平台</dt><dd>Windows · Linux · macOS</dd></div>
+      <div><dt>平台</dt><dd>Windows 安装包 · Linux / macOS 源码</dd></div>
       <div><dt>许可</dt><dd>Apache-2.0 / CC BY-NC 4.0</dd></div>
     </dl>
     <figure class="hero-shot reveal">
       <img src="/assets/room.webp" width="1600" height="1000" alt="S.A.T.I.O 的黄昏客厅：3D 房间、站在房间里的角色，以及底部那颗发光的对话胶囊" fetchpriority="high">
       <figcaption>黄昏客厅。窗口截图，不是渲染图；左上角是房间名，右下角是帧率。</figcaption>
     </figure>
+  </section>
+
+  <section class="sec" id="direction" aria-labelledby="direction-h">
+    <header class="sec-head reveal">
+      <p class="kicker"><span>··</span>去向</p>
+      <h2 id="direction-h">我们要去哪：一个跟现实接轨的虚拟世界。</h2>
+      <p class="sec-lede">虚拟世界是接下来的主线。想做的样子：不做魔法，跟现实接轨，走大众路线；一个主世界，加很多各自私有的世界；住在里面的，是 AI 角色。下面把已经有的、正在做的、计划中的分开写，只有第一栏是现在就能用的。</p>
+    </header>
+
+    <div class="stages">
+      <article class="stage have reveal" aria-labelledby="stage-have">
+        <p class="stage-tag"><span class="mono">已有</span><small>现在就能用</small></p>
+        <h3 id="stage-have">已经有的</h3>
+        <ul>
+          <li><b>桌面角色</b>住在你电脑里的角色，对话、语音和记忆都在本机。</li>
+          <li><b>3D 客厅</b>打开就是一间 3D 房间，角色站在里面；房间和家具都是场景数据。</li>
+          <li><b>控制台</b>一块只读的数据盘，看模型插槽、记忆队列和插件市场。</li>
+          <li><b>插件目录</b>加社区源只要一行地址，每个包自带装前报告。</li>
+        </ul>
+      </article>
+
+      <article class="stage doing reveal" aria-labelledby="stage-doing">
+        <p class="stage-tag"><span class="mono">在做</span><small>还没做完</small></p>
+        <h3 id="stage-doing">正在做的</h3>
+        <ul>
+          <li><b>三种共用的文件格式</b>角色、资产、持有记录，让不同的程序读同一份东西。</li>
+          <li><b>进入测试小屋</b>让角色通过世界接口，进到一个测试用的小屋世界；目前只用来测试。</li>
+          <li><b>500×500 米的测试岛</b>先做一个这么大的测试世界，正在写生成它的工具。</li>
+          <li><b>跨世界携带规则</b>角色和东西从一个世界带到另一个世界，哪些能带、带过去什么样，正在把规则写清楚。</li>
+        </ul>
+      </article>
+
+      <article class="stage plan reveal" aria-labelledby="stage-plan">
+        <p class="stage-tag"><span class="mono">计划</span><small>只是方向，没有时间</small></p>
+        <h3 id="stage-plan">计划中的</h3>
+        <ul>
+          <li><b>VR</b>想让人能戴上头显，走进这个世界。</li>
+          <li><b>虚拟偶像直播</b>想让虚拟偶像能在世界里开直播。</li>
+          <li><b>世界联邦</b>把一个主世界和很多私有世界连起来；私有世界想接进主世界，要先符合主世界的规则。</li>
+        </ul>
+      </article>
+    </div>
+    <p class="stage-foot">「计划中的」这一栏没有时间表，做不做、做成什么样都可能变。</p>
   </section>
 
   <section class="sec" id="world">
@@ -153,7 +199,14 @@
         <div><dt>大小</dt><dd>1,769.5 MB</dd></div>
         <div><dt>SHA-256</dt><dd class="dl-hash" id="dl-hash">2c050a734ff3ef9dce6fabbca8ff534bd016d904531a29f8f6efd9e4298452e5</dd></div>
       </dl>
-      <p class="dl-note">安装包带自签名（<code>CN=S.A.T.I.O Verse</code>，2029-11 到期），能自证完整性，但免不掉 Windows 首次运行的 SmartScreen 提示：点「更多信息 → 仍要运行」。可以用 <a href="/releases/SHA256SUMS">SHA256SUMS</a> 和 <a href="/releases/satio-codesign.cer">签名证书</a> 自己核对，也可以下载后用 <code>python -m wm.update download</code> 让程序自己校验 sha256。默认装到 <code>%LOCALAPPDATA%\Programs\WorldModel</code>；检测到 NVIDIA 驱动会带上 CUDA 组件，没有就用 CPU 跑。卸载走系统「应用和功能」，不会动你在 <code>%USERPROFILE%\.worldmodel</code> 里的记忆和配置。</p>
+      <div class="dl-notes">
+        <p class="dl-note">安装包带自签名，免不掉 Windows 首次运行的 SmartScreen 提示：点「更多信息 → 仍要运行」。</p>
+        <details class="dl-note dl-why">
+          <summary>为什么会有这个提示，怎么自己核对</summary>
+          <p>安装包带自签名（<code>CN=S.A.T.I.O Verse</code>，2029-11 到期），能自证完整性，但免不掉 Windows 首次运行的 SmartScreen 提示。可以用 <a href="/releases/SHA256SUMS">SHA256SUMS</a> 和 <a href="/releases/satio-codesign.cer">签名证书</a> 自己核对，也可以下载后用 <code>python -m wm.update download</code> 让程序自己校验 sha256。</p>
+        </details>
+        <p class="dl-note dl-note-next">默认装到 <code>%LOCALAPPDATA%\Programs\WorldModel</code>；检测到 NVIDIA 驱动会带上 CUDA 组件，没有就用 CPU 跑。卸载走系统「应用和功能」，不会动你在 <code>%USERPROFILE%\.worldmodel</code> 里的记忆和配置。</p>
+      </div>
       <p class="dl-alt">官网下载慢的话，走 GitHub 线路：<a href="https://github.com/satio-verse/satio-verse/releases/tag/v0.3.1">release v0.3.1</a>（同一个包，同一个 SHA-256）。</p>
       <p class="dl-alt">已经装在 0.3.0 上的话，不用再下一次 1.7 GB：<code>python -m wm.update patch --from &lt;你本机那个 Setup.exe&gt;</code> 只下 5.4 MB，拼完自动核对整包 SHA-256。</p>
     </div>
@@ -185,9 +238,26 @@ cd satio-verse" aria-label="复制命令">复制</button></div>
     </ol>
   </section>
 
+  <section class="sec" id="follow" aria-labelledby="follow-h">
+    <header class="sec-head reveal">
+      <p class="kicker"><span>··</span>跟进</p>
+      <h2 id="follow-h">想跟进，或者有话要说。</h2>
+    </header>
+    <div class="follow">
+      <div class="follow-card reveal">
+        <h3>反馈与讨论</h3>
+        <p>遇到问题、想提需求，开 Issue；想聊想法、问怎么用，去 Discussions。</p>
+        <p class="follow-links">
+          <a class="link" href="https://github.com/satio-verse/satio-verse/issues" rel="noopener">Issues ↗</a>
+          <a class="link" href="https://github.com/satio-verse/satio-verse/discussions" rel="noopener">Discussions ↗</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="license">
     <header class="sec-head reveal">
-      <p class="kicker"><span>05</span>许可</p>
+      <p class="kicker"><span>06</span>许可</p>
       <h2>代码和文字，分开授权。</h2>
     </header>
     <div class="licenses">
